@@ -1,0 +1,25 @@
+# Core API framework
+fastapi>=0.111.0,<0.121
+uvicorn[standard]>=0.25.0,<0.39
+pydantic>=2.10.0,<3.0.0
+
+# Quantum computing stack (Qiskit 0.45 compatible)
+qiskit>=0.45.0,<0.46          # Legacy SDK with Python 3.12 support
+qiskit-aer>=0.14.1,<0.15      # Matches Qiskit 0.45 ABI compatibility
+qiskit-algorithms>=0.2.1,<0.3
+numpy>=1.26.4,<2.0
+scipy>=1.14.1,<1.17
+pandas>=2.1.4,<2.4
+
+# Backend and security utilities
+redis>=5.0.1,<6.0
+python-multipart>=0.0.6,<0.1
+python-jose[cryptography]>=3.3.0,<4.0
+passlib[bcrypt]>=1.7.4,<2.0
+python-dotenv>=1.0.0,<2.0
+matplotlib>=3.8,<3.10
+
+# Testing tools
+pytest>=7.4.3,<9.0
+pytest-cov>=4.1.0,<5.0
+pytest-asyncio>=0.21.1,<1.0

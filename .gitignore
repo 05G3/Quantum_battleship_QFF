@@ -1,0 +1,55 @@
+# Node
+node_modules/
+frontend/node_modules/
+frontend-vite/node_modules/
+.next/
+dist/
+build/
+yarn.lock
+pnpm-lock.yaml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pytest_cache/
+.venv/
+venv/
+backend/venv/
+backend/venv_main/
+backend/venv_qiskit/
+.ipynb_checkpoints/
+
+# OSX
+.DS_Store
+
+# Env/config
+.env
+.env.*
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+
+# Static outputs
+backend/static/*.png
+backend/static/*.jpg
+backend/static/*.svg
+backend/static/*.pdf
+
+# Coverage
+coverage/
+.coverage
+
+# Misc
+*.swp
+*.swo
