@@ -28,6 +28,30 @@ This project combines classic battleship gameplay with cutting-edge quantum comp
 - **Mobile Responsive**: Works on all device sizes
 - **Real-time Updates**: Live game state synchronization
 
+## ⚡ Quickstart
+
+1) Backend (FastAPI)
+
+   ```bash
+   cd backend
+   # Recommended: use conda base (Python ≥3.10) or Python 3.11 virtualenv
+   # If needed: pip install -r requirements.txt
+   # Ensure quantum deps are present (qiskit, qiskit-aer, qiskit-algorithms)
+   uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+   ```
+
+   Test: http://localhost:8000/health should return a healthy status.
+
+2) Frontend (React)
+
+   ```bash
+   cd frontend
+   npm install
+   npm start
+   ```
+
+   Open http://localhost:3000. The dev server proxies API calls to http://localhost:8000.
+
 ## 🏗️ Architecture
 
 ### Backend (Python + FastAPI + Qiskit)
@@ -67,7 +91,7 @@ frontend/
 ## 🛠️ Installation & Setup
 
 ### Prerequisites
-- Python 3.10+
+- Python 3.10+ (Python 3.11 recommended for best prebuilt wheel support)
 - Node.js 16+
 - npm or yarn
 
@@ -78,14 +102,16 @@ frontend/
    cd backend
    ```
 
-2. **Install Python dependencies**:
+2. **Install Python dependencies** (optional if using Anaconda with qiskit installed):
    ```bash
    pip install -r requirements.txt
+   # If needed:
+   pip install qiskit qiskit-aer qiskit-algorithms
    ```
 
-3. **Start the backend server**:
+3. **Start the backend server** (recommended):
    ```bash
-   python main.py
+   uvicorn main:app --host 0.0.0.0 --port 8000 --reload
    ```
 
 4. **Test the backend**:
@@ -114,6 +140,7 @@ frontend/
    ```bash
    npm start
    ```
+   The frontend dev server proxies to http://localhost:8000 by default. Ensure the backend is running.
 
 4. **Build for production**:
    ```bash
@@ -206,7 +233,7 @@ npm start               # Development server
 
 ### Backend Deployment
 1. Install dependencies: `pip install -r requirements.txt`
-2. Start server: `python main.py`
+2. Start server: `uvicorn main:app --host 0.0.0.0 --port 8000`
 3. Server runs on: `http://localhost:8000`
 
 ### Frontend Deployment
@@ -259,3 +286,25 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ---
 
 **Experience the future of gaming with quantum technology!** 🚀🔬🎮
+
+---
+
+## 🧰 Troubleshooting
+
+- Proxy error from frontend (ETIMEDOUT to http://localhost:8000)
+  - Ensure the backend is running on port 8000 and healthy: `curl http://localhost:8000/health`
+  - If port is stuck: `lsof -i :8000 -n -P` then kill stale PIDs, restart `uvicorn`.
+
+- ImportError: `qiskit_algorithms` or `Estimator` missing
+  - Install: `pip install qiskit-algorithms qiskit qiskit-aer`
+  - The backend falls back to `qiskit_aer.primitives.Estimator` when needed.
+
+- NumPy build errors on Python 3.13
+  - Prefer Python 3.11 or a Conda environment with prebuilt wheels.
+
+- Port conflicts
+  - Change backend port: `uvicorn main:app --port 8001` and update the frontend proxy target accordingly.
+
+## 📑 Documentation
+
+See the full project report: `docs/Project_Report.md`.
